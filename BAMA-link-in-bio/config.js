@@ -8,6 +8,6 @@
 // tetapi statistik dan admin belum aktif.
 // =====================================================================
 window.BAMA_CONFIG = {
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: ""
+  SUPABASE_URL: "https://zuqhenyzeqkancihyupw.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_Qfl-WIG7PUlSy1_69iZBtg_MWBjgBOw"
 };
