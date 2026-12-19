@@ -10,7 +10,8 @@ window.BAMA_DEFAULT = {
     whatsapp: "6285177000657",
     maps: "https://maps.app.goo.gl/PAqva7jFXwcc36yB9",
     agoda: "https://www.agoda.com/bama-villa-batu-h82475033/hotel/malang-id.html",
-    airbnb: "https://www.airbnb.com/h/bamavillabatu",
+    traveloka: "https://trv.lk/49808460",
+    tiket: "https://www.tiket.com/id-id/homes/indonesia/bama-inn-villas-batu-908001787286975191",
     instagram: "https://www.instagram.com/bamavillabatu/",
     tiktok: "https://www.tiktok.com/@bamainnvillas"
   },

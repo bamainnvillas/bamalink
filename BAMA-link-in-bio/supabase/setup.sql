@@ -95,7 +95,7 @@ begin
     'daily',    (select coalesce(jsonb_agg(jsonb_build_object('d', d, 'views', v, 'bookings', b) order by d), '[]'::jsonb)
                  from (select (created_at at time zone 'Asia/Jakarta')::date d,
                               count(*) filter (where type = 'view') v,
-                              count(*) filter (where type = 'click' and label in ('book_whatsapp', 'book_agoda', 'book_airbnb')) b
+                              count(*) filter (where type = 'click' and label like 'book\_%') b
                        from events where created_at >= since group by 1) y),
     'devices',  (select coalesce(jsonb_object_agg(coalesce(device, '-'), n), '{}'::jsonb)
                  from (select device, count(*) n from events

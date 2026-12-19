@@ -65,7 +65,8 @@ async function enter() {
 async function loadContent() {
   const { data, error } = await sb.from("site_content").select("data").eq("id", 1).maybeSingle();
   if (error) toast("Gagal memuat konten: " + error.message, 5000);
-  saved = Object.assign(clone(window.BAMA_DEFAULT), data ? data.data : {});
+  const dd = data ? data.data : {};
+  saved = Object.assign(clone(window.BAMA_DEFAULT), dd, { links: Object.assign({}, window.BAMA_DEFAULT.links, dd.links) });
   D = clone(saved);
   if (!data) { saved = {}; toast("Belum ada konten tersimpan. Tekan Simpan untuk menyimpan konten awal.", 5000); }
   dirty();
@@ -86,11 +87,11 @@ const rerender = () => { const y = scrollY; VIEWS[tab](); scrollTo(0, y); };
 
 // ---------- statistik ----------
 const LABELS = {
-  book_whatsapp: "Booking via WhatsApp", book_agoda: "Booking via Agoda", book_airbnb: "Booking via Airbnb",
+  book_whatsapp: "Booking via WhatsApp", book_agoda: "Booking via Agoda", book_traveloka: "Booking via Traveloka", book_tiket: "Booking via tiket.com", book_airbnb: "Booking via Airbnb (lama)",
   catalog: "Lihat katalog kamar", maps: "Lokasi Google Maps",
   social_instagram: "Instagram (footer)", social_tiktok: "TikTok (footer)", social_whatsapp: "WhatsApp (footer)"
 };
-const BOOK = ["book_whatsapp", "book_agoda", "book_airbnb"];
+const BOOK = ["book_whatsapp", "book_agoda", "book_traveloka", "book_tiket", "book_airbnb"];
 const nice = k => LABELS[k] || (k.startsWith("nearby:") ? "Rute ke " + k.slice(7) : k);
 const num = n => Number(n || 0).toLocaleString("id-ID");
 
@@ -132,7 +133,7 @@ async function viewStats() {
     <div class="kpis">
       <div class="kpi"><b>${num(s.visitors)}</b><span>Pengunjung unik</span></div>
       <div class="kpi"><b>${num(s.views)}</b><span>Total kunjungan</span></div>
-      <div class="kpi hl"><b>${num(book)}</b><span>Klik booking (WA + Agoda + Airbnb)</span></div>
+      <div class="kpi hl"><b>${num(book)}</b><span>Klik booking (WA + Agoda + Traveloka + tiket.com)</span></div>
       <div class="kpi"><b>${String(conv).replace(".", ",")}%</b><span>Pengunjung yang klik booking</span></div>
     </div>
     <div class="card" style="margin-top:14px">
@@ -164,7 +165,8 @@ function viewLinks() {
           ${inp("links.whatsapp", "Nomor WhatsApp (format 62…)", "tel", "6285177000657")}
           ${inp("links.maps", "Link Google Maps", "url")}
           ${inp("links.agoda", "Link Agoda", "url")}
-          ${inp("links.airbnb", "Link Airbnb", "url")}
+          ${inp("links.traveloka", "Link Traveloka", "url")}
+          ${inp("links.tiket", "Link tiket.com", "url")}
         </div>
         <div class="grid2">
           ${txt("waMessage.en", "Pesan WhatsApp otomatis (English)")}

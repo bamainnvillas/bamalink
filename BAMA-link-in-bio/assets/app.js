@@ -2,7 +2,9 @@
 const CFG = window.BAMA_CONFIG || {};
 const ON = !!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY);
 const API = (CFG.SUPABASE_URL || "").replace(/\/$/, "") + "/rest/v1";
-const HDR = { apikey: CFG.SUPABASE_ANON_KEY, Authorization: "Bearer " + CFG.SUPABASE_ANON_KEY };
+// Kunci baru (sb_publishable_...) cukup lewat header apikey; kunci lama (anon, JWT eyJ...) juga dikirim sebagai Bearer.
+const KEY = CFG.SUPABASE_ANON_KEY || "";
+const HDR = KEY.startsWith("eyJ") ? { apikey: KEY, Authorization: "Bearer " + KEY } : { apikey: KEY };
 
 const T = {
   en: {
@@ -72,7 +74,8 @@ function render() {
     <p class="lbl">${esc(t.or)}</p>
     <div class="ota">
       <a class="btn ag" href="${esc(safeUrl(L.agoda))}" target="_blank" rel="noopener" data-t="book_agoda" aria-label="${esc(t.bookOn)} Agoda"><img src="assets/img/agoda.png" alt="Agoda" width="70" height="36"></a>
-      <a class="btn" href="${esc(safeUrl(L.airbnb))}" target="_blank" rel="noopener" data-t="book_airbnb" aria-label="${esc(t.bookOn)} Airbnb"><img src="assets/img/airbnb.png" alt="Airbnb" width="96" height="30"></a>
+      <a class="btn tv" href="${esc(safeUrl(L.traveloka))}" target="_blank" rel="noopener" data-t="book_traveloka" aria-label="${esc(t.bookOn)} Traveloka"><img src="assets/img/traveloka.png" alt="Traveloka" width="91" height="20"></a>
+      <a class="btn tk" href="${esc(safeUrl(L.tiket))}" target="_blank" rel="noopener" data-t="book_tiket" aria-label="${esc(t.bookOn)} tiket.com"><img src="assets/img/tiket.png" alt="tiket.com" width="92" height="20"></a>
     </div>`;
 
   document.getElementById("rooms-h").innerHTML = t.rooms;
@@ -164,7 +167,7 @@ async function loadRemote() {
     const r = await fetch(API + "/site_content?id=eq.1&select=data", { headers: HDR });
     if (!r.ok) return;
     const rows = await r.json();
-    if (rows[0] && rows[0].data) { C = Object.assign({}, window.BAMA_DEFAULT, rows[0].data); render(); }
+    if (rows[0] && rows[0].data) { const d = rows[0].data; C = Object.assign({}, window.BAMA_DEFAULT, d, { links: Object.assign({}, window.BAMA_DEFAULT.links, d.links) }); render(); }
   } catch (e) { }
 }
 loadRemote().finally(() => track("view", location.pathname));
