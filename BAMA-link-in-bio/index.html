@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BAMA Inn &amp; Villas</title>
+<meta name="description" content="BAMA Inn & Villas, Batu. Book direct via WhatsApp, see room rates and photos, and find us on Google Maps.">
+<meta property="og:title" content="BAMA Inn & Villas · Batu">
+<meta property="og:description" content="Hotel rooms and 3-bedroom villas with private jacuzzi in Batu. Book direct, stay easy.">
+<meta property="og:image" content="assets/img/hero.jpg">
+<meta name="theme-color" content="#231c18">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#231c18;--bg2:#2f2621;--line:#4a3b31;--ink:#f6efe6;--soft:#c9b9a6;--gold:#e2b04a;--gold2:#f6d77e;--red:#b8321f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:520px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.hero{position:relative;height:clamp(300px,52vh,440px);background:#1a1411 center 55%/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(35,28,24,.15),rgba(35,28,24,.25) 55%,var(--bg))}
+.lang{position:absolute;z-index:2;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));display:flex;padding:3px;border-radius:99px;background:rgba(20,15,12,.6);backdrop-filter:blur(6px)}
+.lang button{min-width:46px;height:38px;border:0;border-radius:99px;background:none;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--gold2);color:#2a1d12}
+.lang button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.idn{position:relative;margin-top:-170px;text-align:center;z-index:1}
+.logo{width:150px;height:auto;margin:0 auto 4px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.idn .sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--gold2);margin:6px 0 0}
+.idn .addr{color:var(--soft);font-size:14px;margin:10px auto 0;max-width:34ch}
+
+.links{display:grid;gap:12px;margin:26px auto 0}
+.btn{display:flex;align-items:center;gap:14px;min-height:62px;padding:12px 18px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);text-decoration:none;font-weight:600;transition:transform .15s,border-color .15s}
+.btn:hover{border-color:var(--gold);transform:translateY(-2px)}
+.btn:focus-visible,.soc a:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.btn svg{flex:none;width:26px;height:26px;color:var(--gold)}
+.btn span{flex:1}
+.btn small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.btn.main{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1d12;border:0;min-height:70px;font-size:18px}
+.btn.main svg{color:#2a1d12}.btn.main small{color:#5a4024}
+.ota{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ota .btn{justify-content:center;min-height:64px;background:#fff;border-color:#fff}
+.ota .btn:hover{border-color:var(--gold)}
+.ota img{height:30px;width:auto}
+.ota .ag img{height:36px}
+.lbl{font-size:13px;color:var(--soft);text-align:center;margin:10px 0 -2px}
+
+.sec{margin-top:44px;scroll-margin-top:16px}
+.sec h2{font-size:34px}
+.sec h2 i{color:var(--gold2)}
+.room{margin-top:18px;border-radius:16px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
+.gal{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:start;background:#1a1411}
+.track:focus-visible{outline:3px solid var(--gold2);outline-offset:-3px}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:rgba(20,15,12,.55);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.nav:focus-visible{outline:3px solid var(--gold2)}
+.prev{left:8px}.next{right:8px}
+.cnt{position:absolute;right:10px;bottom:10px;font-size:13px;background:rgba(20,15,12,.6);padding:2px 9px;border-radius:99px}
+.room .b{padding:16px 18px 18px}
+.room .t{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.room h3{font-family:Inter,sans-serif;font-size:19px}
+.price{font-weight:600;color:var(--gold2);font-size:18px;white-space:nowrap}
+.price small{color:var(--soft);font-weight:400;font-size:13px}
+.meta{color:var(--soft);font-size:14px;margin:4px 0 10px}
+.feat{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.feat li{font-size:13px;padding:4px 10px;border-radius:99px;background:#3a2f28}
+.room.villa{border-color:var(--gold)}
+.tag{display:inline-block;font-size:13px;color:#2a1d12;background:var(--gold2);border-radius:99px;padding:2px 10px;margin-bottom:8px;font-weight:600}
+.small{font-size:13px;color:var(--soft);margin:12px 0 0}
+
+.fac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.fac div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center;font-size:13px}
+.near{margin:16px 0 0;padding:0;list-style:none}
+.near li{border-bottom:1px solid var(--line)}
+.near a{display:flex;align-items:center;gap:14px;padding:10px 0;text-decoration:none;min-height:64px}
+.near a span{flex:1}
+.near a svg{flex:none;width:20px;height:20px;color:var(--gold)}
+.near a:hover span{color:var(--gold2)}
+.near a:focus-visible{outline:3px solid var(--gold2);outline-offset:2px;border-radius:8px}
+.near b{flex:none;width:58px;text-align:center;border-radius:10px;background:var(--red);color:#fff;font-size:15px;line-height:1.1;padding:6px 0}
+.near b small{display:block;font-size:13px;font-weight:400}
+.view{border-radius:16px;margin-top:16px;aspect-ratio:16/9;object-fit:cover;width:100%}
+
+footer{margin-top:48px;padding:32px 16px calc(44px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);text-align:center}
+.soc{display:flex;justify-content:center;gap:16px}
+.soc a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold2)}
+.soc svg{width:24px;height:24px}
+.flogo{width:72px;height:auto;margin:24px auto 8px}
+footer p{color:var(--soft);font-size:13px;margin:4px 0}
+</style>
+<script src="config.js"></script>
+<script src="assets/content.js"></script>
+</head>
+<body>
+
+<header class="hero" id="hero" role="img" aria-label="BAMA Inn &amp; Villas">
+  <div class="lang" role="group" aria-label="Language / Bahasa">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="id" aria-pressed="false">ID</button>
+  </div>
+</header>
+
+<section class="wrap idn">
+  <img class="logo" src="assets/img/logo.png" alt="BAMA Inn &amp; Villas" width="150" height="199">
+  <h1 class="vh">BAMA Inn &amp; Villas</h1>
+  <p class="sub" id="tagline"></p>
+  <p class="addr" id="addr"></p>
+</section>
+
+<nav class="wrap links" id="links" aria-label="BAMA links"></nav>
+
+<section class="wrap sec" id="rooms">
+  <h2 id="rooms-h"></h2>
+  <div id="room-list"></div>
+  <p class="small" id="rooms-note"></p>
+</section>
+
+<section class="wrap sec">
+  <h2 id="fac-h"></h2>
+  <div class="room" id="fac-gal" style="margin-top:16px"></div>
+  <div class="fac" id="fac-list"></div>
+</section>
+
+<section class="wrap sec">
+  <h2 id="near-h"></h2>
+  <img class="view" id="view" alt="" loading="lazy">
+  <ul class="near" id="near-list"></ul>
+  <p class="small" id="near-note"></p>
+</section>
+
+<footer>
+  <nav class="soc" id="soc"></nav>
+  <img class="flogo" src="assets/img/logo.png" alt="BAMA Inn &amp; Villas" width="72" height="95" loading="lazy">
+  <p id="handles"></p>
+  <p id="phone"></p>
+  <p id="copy"></p>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
